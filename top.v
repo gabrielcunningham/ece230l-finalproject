@@ -53,7 +53,7 @@ wire [5:0] sw_out, timer_out;
 stopwatch stopwatch(
     .clk(clk_1Hz),
     .rst(btnC),
-    .en(run),
+    .en(run & ~mode),
     .state(sw_out)
 );
 
@@ -64,7 +64,7 @@ assign led[8:3] = sw_out;
 timer timer(
     .clk(clk_1Hz),
     .rst(btnC),
-    .en(run),
+    .en(run & mode),
     .load(load),
     .load_value(load_value),
     .state(timer_out)
